@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Эхо Войны - Рассказ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/story.css">
+</head>
+<body>
+    <!-- Шапка -->
+    <div id="header-container"></div>
+    
+    <main>
+        <div class="story-container">
+            <div class="chapters-menu">
+                <h2 class="chapters-title"><i class="fas fa-book"></i> Главы рассказа</h2>
+                <ul class="chapters-list" id="chapters-list"></ul>
+            </div>
+            
+            <div class="chapter-content">
+                <div class="chapter-header">
+                    <h1 class="chapter-title" id="chapter-title">Здесь должно быть название вашей главы</h1>
+                    <div class="chapter-meta">Выберите главу из меню слева</div>
+                </div>
+                <div class="chapter-text" id="chapter-text">
+                    <p>Здесь должен быть текст вашей главы.</p>
+                    <p>Вы можете заменить этот текст на свой собственный контент для каждой главы. Текст будет отображаться в этом блоке при выборе соответствующей главы из списка слева.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Подвал -->
+    <div id="footer-container"></div>
+    
+    <!-- Модальное окно -->
+    <div class="modal" id="detail-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title" id="modal-title">Заголовок</h2>
+            <div class="modal-body" id="modal-body">
+                Содержимое модального окна
+            </div>
+        </div>
+    </div>
+    
+    <!-- Кнопка "Вверх" -->
+    <button class="scroll-top" id="scroll-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+    
+    <script src="js/navigation.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/scroll.js"></script>
+    <script src="js/data.js"></script>
+    <script>
+        // Загрузка компонентов
+        fetch('components/header.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('header-container').innerHTML = data;
+                initializeNavigation();
+                setActiveNavLink('story');
+            });
+            
+        fetch('components/footer.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('footer-container').innerHTML = data;
+            });
+            
+        // Инициализация глав
+        document.addEventListener('DOMContentLoaded', function() {
+            initChapters();
+        });
+    </script>
+</body>
+</html>

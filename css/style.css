@@ -1,0 +1,273 @@
+/* ===============================
+   АКРИЛИАН — ЛИТЕРАТУРНЫЙ АРХИВ
+   =============================== */
+
+:root {
+  --bg-main: #0b0d10;
+  --bg-deep: #06070a;
+  --bg-panel: #11141a;
+
+  --text-main: #e8e8e8;
+  --text-muted: #9aa0a6;
+
+  --accent-gold: #8b7d5a;
+  --accent-line: #3f4c6b;
+}
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+
+body {
+  background: radial-gradient(circle at top, #0f1218, #050608);
+  color: var(--text-main);
+  font-family: "Georgia", "Times New Roman", serif;
+  line-height: 1.8;
+}
+
+/* NAVIGATION */
+
+.archive-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 240px;
+  height: 100vh;
+  background: linear-gradient(180deg, #07090c, #050608);
+  border-right: 1px solid rgba(255,255,255,0.05);
+  padding: 2.5rem 1.5rem;
+}
+
+.nav-title {
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 3rem;
+  color: var(--accent-gold);
+}
+
+.nav-list {
+  list-style: none;
+}
+
+.nav-list li {
+  margin-bottom: 1.4rem;
+}
+
+.nav-list a {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.nav-list a::before {
+  content: "—";
+  position: absolute;
+  left: -1.2rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+  color: var(--accent-gold);
+}
+
+.nav-list a:hover::before,
+.nav-list a.active::before {
+  opacity: 1;
+}
+
+.nav-mark {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.15);
+  font-size: 1.2rem;
+}
+
+/* MAIN CONTENT */
+
+.content {
+  margin-left: 240px;
+  padding: 5rem 4rem;
+  max-width: 900px;
+}
+
+/* HERO */
+
+.hero h1 {
+  font-size: 3rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.slogan {
+  font-style: italic;
+  color: var(--text-muted);
+  max-width: 520px;
+}
+
+/* SECTIONS */
+
+.section-divider {
+  margin: 4rem 0;
+  text-align: center;
+  color: rgba(255,255,255,0.15);
+  letter-spacing: 0.5em;
+}
+
+.section-divider::before {
+  content: "⟁ ───── ◈ ───── ⟁";
+  font-size: 0.7rem;
+}
+
+h2 {
+  font-size: 1.3rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+  position: relative;
+  padding-left: 2rem;
+}
+
+h2::before {
+  content: "◈";
+  position: absolute;
+  left: 0;
+  color: var(--accent-gold);
+}
+
+/* ARCHIVE BLOCKS */
+
+.archive-block {
+  margin-bottom: 3rem;
+  padding-left: 2rem;
+  border-left: 2px solid rgba(255,255,255,0.08);
+}
+
+.archive-block h3 {
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+/* PLACEHOLDER */
+
+.placeholder {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+/* ANIMATION */
+
+.content > * {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ADAPTIVE */
+
+@media (max-width: 900px) {
+  .archive-nav {
+    position: relative;
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .content {
+    margin-left: 0;
+    padding: 2.5rem;
+  }
+}
+
+//* =========================
+   СТИЛИ ДЛЯ СВЕРТЫВАНИЯ МЕНЮ
+========================= */
+.nav-toggle {
+  position: absolute;
+  top: 1rem;
+  right: -1.2rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-panel);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--accent-gold);
+  font-size: 0.85rem;
+  transition: all 0.25s ease;
+  z-index: 10;
+}
+
+.nav-toggle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 6px rgba(139,125,90,0.4);
+}
+
+.archive-nav.collapsed {
+  width: 50px;
+}
+
+.archive-nav.collapsed .nav-list,
+.archive-nav.collapsed .nav-title {
+  display: none;
+}
+
+/* =========================
+   СТИЛЬНЫЙ ПОИСК
+========================= */
+.search-input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  margin-bottom: 2rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  background: rgba(17,20,26,0.8);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: var(--text-main);
+  border-radius: 20px;
+  outline: none;
+  transition: all 0.25s ease;
+  box-shadow: inset 0 0 6px rgba(0,0,0,0.2);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.search-input:focus {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 8px rgba(139,125,90,0.4), inset 0 0 4px rgba(0,0,0,0.2);
+}
+
+
+
